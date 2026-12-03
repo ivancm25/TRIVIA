@@ -8,6 +8,8 @@ TRIVIA (antes "GAIME"): trivial web sobre IA y Claude Code, creado por Iván Cui
 
 HTML/CSS/JS puro: no hay build, dependencias, linter ni tests. Se ejecuta abriendo `index.html` directamente en el navegador (protocolo `file://`). Por eso los scripts se cargan con `<script>` clásicos y variables globales. No uses ES modules ni `fetch` de archivos locales: no funcionan con `file://`.
 
+Repositorio: https://github.com/ivancm25/TRIVIA. Se publica con GitHub Pages desde la raíz de `main` en https://ivancm25.github.io/TRIVIA/; cada push a `main` actualiza la web.
+
 ## Comandos
 
 - Abrir el juego: `Start-Process index.html` (PowerShell)

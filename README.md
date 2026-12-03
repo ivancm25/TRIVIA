@@ -4,6 +4,8 @@ Trivial web sobre **Inteligencia Artificial** y el uso de **Claude Code**.
 
 Creado por **Iván Cuiñas**.
 
+🎮 **Juega online:** https://ivancm25.github.io/TRIVIA/
+
 ## Cómo jugar
 1. Abre `index.html` en el navegador (no necesita instalación ni servidor).
 2. Elige categoría: IA general, Claude Code o Mixto.
