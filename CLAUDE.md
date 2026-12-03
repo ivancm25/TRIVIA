@@ -18,6 +18,10 @@ Repositorio: https://github.com/ivancm25/TRIVIA. Se publica con GitHub Pages des
   node -e "const fs=require('fs');eval(fs.readFileSync('js/questions.js','utf8')+';const c={};QUESTIONS.forEach(q=>{const k=q.category+\'/\'+q.level;c[k]=(c[k]||0)+1});console.log(QUESTIONS.length,c)');new Function(fs.readFileSync('js/game.js','utf8'))"
   ```
 
+## Antes de subir
+
+Antes de cada commit o push a `main`, ejecuta siempre la skill `/revisar-codigo` (`.claude/skills/revisar-codigo/`). Lanza el sub-agente `revisor-codigo` (`.claude/agents/revisor-codigo.md`), que revisa el diff y da un veredicto. No subas con veredicto `NO SUBIR` sin avisar.
+
 ## Arquitectura
 
 - `js/questions.js` define el array global `QUESTIONS`. Se carga antes que `game.js`, que lo lee directamente. Cada pregunta es `{ category: "ia"|"claude", level: "junior"|"mid"|"senior"|"lead", question, options: [4], answer, explanation }`.
