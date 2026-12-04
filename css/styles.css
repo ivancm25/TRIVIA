@@ -6,6 +6,7 @@
   --muted: #a19db8;
   --accent: #d97757;
   --accent-2: #f0a37f;
+  --accent-soft: rgba(217, 119, 87, .2);
   --ok: #3fb67a;
   --ko: #e0525b;
   --radius: 14px;
@@ -156,3 +157,22 @@ body {
   .levels { grid-template-columns: repeat(2, 1fr); }
   .q-text { font-size: 1.15rem; }
 }
+
+/* Comodín 50/50 */
+.lifelines { display: flex; justify-content: flex-end; margin: .4rem 0 -.6rem; }
+.btn-lifeline {
+  background: var(--card-2);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-radius: 99px;
+  padding: .4rem .9rem;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, opacity .2s;
+}
+.btn-lifeline:hover:not(:disabled) { background: var(--accent-soft); }
+.btn-lifeline:disabled { opacity: .4; cursor: default; border-color: var(--muted); }
+.lifelines-left { color: var(--muted); font-weight: 400; }
+.option.removed { opacity: .25; text-decoration: line-through; }

@@ -42,6 +42,11 @@
       </header>
       <div class="progress"><div id="progress-bar"></div></div>
       <div class="timer"><div id="timer-bar"></div><span id="timer-text">20</span></div>
+      <div class="lifelines">
+        <button id="btn-fifty" class="btn-lifeline" type="button" title="Elimina dos respuestas incorrectas">
+          🎯 50/50 <span id="lifelines-left" class="lifelines-left">(2 restantes)</span>
+        </button>
+      </div>
       <p id="q-category" class="q-category"></p>
       <h2 id="q-text" class="q-text"></h2>
       <div id="options" class="options"></div>
@@ -67,6 +72,14 @@
   </main>
 
   <script src="js/questions.js"></script>
+  <script src="js/questions/ia-junior.js"></script>
+  <script src="js/questions/ia-mid.js"></script>
+  <script src="js/questions/ia-senior.js"></script>
+  <script src="js/questions/ia-lead.js"></script>
+  <script src="js/questions/claude-junior.js"></script>
+  <script src="js/questions/claude-mid.js"></script>
+  <script src="js/questions/claude-senior.js"></script>
+  <script src="js/questions/claude-lead.js"></script>
   <script src="js/game.js"></script>
 </body>
 </html>

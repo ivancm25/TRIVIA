@@ -20,13 +20,14 @@ Recibirás la lista de archivos cambiados y el diff. Céntrate en las líneas ca
 - Código muerto, `console.log` de depuración olvidados, secretos o datos personales.
 
 ### Reglas propias de TRIVIA (ver `CLAUDE.md`)
-- Nada de ES modules (`import`/`export`, `type="module"`) ni `fetch` de archivos locales: tiene que funcionar con `file://`. Los scripts son `<script>` clásicos con variables globales; `js/questions.js` se carga antes que `js/game.js`.
-- En `js/questions.js`, cada pregunta es `{ category, level, question, options, answer, explanation }` y:
+- Nada de ES modules (`import`/`export`, `type="module"`) ni `fetch` de archivos locales: tiene que funcionar con `file://`. Los scripts son `<script>` clásicos con variables globales; `js/questions.js` se carga primero, después los archivos de `js/questions/` (que hacen `QUESTIONS.push` con el helper `q(...)`) y por último `js/game.js`. Cada archivo de `js/questions/` debe tener su `<script>` en `index.html`.
+- En `js/questions.js` y `js/questions/*.js`, cada pregunta es `{ category, level, question, options, answer, explanation }` y:
   - `category` es `"ia"` o `"claude"`; `level` es `"junior"`, `"mid"`, `"senior"` o `"lead"`.
   - `options` tiene exactamente 4 elementos y `answer` es siempre `0` (la correcta va primera).
   - La opción correcta es de verdad correcta y las otras tres son incorrectas; la `explanation` es coherente con ella.
   - `question`, `options` y `explanation` se insertan con `innerHTML`: no puede haber un `<` literal; solo se permite `<code>…</code>`.
-  - Debe haber 10 preguntas por cada combinación de categoría y nivel, sin preguntas duplicadas.
+  - Debe haber 100 preguntas por cada combinación de categoría y nivel (800 en total), sin preguntas duplicadas.
+- Comodín 50/50: 2 por partida (`LIFELINES_PER_GAME`), uno como máximo por pregunta, solo elimina opciones incorrectas y se desactiva al responder.
 - Si se añade un nivel o una categoría, deben actualizarse `CATEGORY_NAMES`/`LEVEL_NAMES` en `js/game.js` y los botones `data-level`/`data-category` de `index.html`.
 - La clave del récord en `localStorage` sigue siendo `gaime-record` (no debe cambiarse).
 - Los colores se usan mediante las variables de `:root` en `css/styles.css` (acento `--accent`), no con valores sueltos repetidos.
@@ -35,7 +36,7 @@ Recibirás la lista de archivos cambiados y el diff. Céntrate en las líneas ca
 Si Node está disponible, ejecuta desde la raíz del repo el comando de comprobación de sintaxis y conteo de `CLAUDE.md`:
 
 ```
-node -e "const fs=require('fs');eval(fs.readFileSync('js/questions.js','utf8')+';const c={};QUESTIONS.forEach(q=>{const k=q.category+\'/\'+q.level;c[k]=(c[k]||0)+1});console.log(QUESTIONS.length,c)');new Function(fs.readFileSync('js/game.js','utf8'))"
+node -e "const fs=require('fs');let s=fs.readFileSync('js/questions.js','utf8');for(const f of fs.readdirSync('js/questions'))s+=';'+fs.readFileSync('js/questions/'+f,'utf8');const Q=new Function(s+';return QUESTIONS')();const c={};Q.forEach(q=>{const k=q.category+'/'+q.level;c[k]=(c[k]||0)+1});console.log(Q.length,c);new Function(fs.readFileSync('js/game.js','utf8'))"
 ```
 
 Si falla, es un hallazgo bloqueante. Si Node no está instalado, dilo en el informe.

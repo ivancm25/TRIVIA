@@ -4,6 +4,7 @@
   const TIME_PER_QUESTION = 20; // segundos
   const POINTS_CORRECT = 100;
   const POINTS_PER_SECOND = 5;  // bonus por segundo restante
+  const LIFELINES_PER_GAME = 2; // comodines 50/50 por partida
   const RECORD_KEY = "gaime-record";
   const CATEGORY_NAMES = { ia: "IA general", claude: "Claude Code" };
   const LEVEL_NAMES = { junior: "Junior", mid: "Mid", senior: "Senior", lead: "Lead" };
@@ -19,6 +20,8 @@
   let timeLeft = 0;
   let timerId = null;
   let answered = false;
+  let lifelines = 0;
+  let lifelineUsed = false; // si ya se usó el 50/50 en la pregunta actual
 
   const shuffle = (arr) => {
     const a = [...arr];
@@ -59,6 +62,7 @@
     showScreen("screen-start");
   });
   $("btn-next").addEventListener("click", nextQuestion);
+  $("btn-fifty").addEventListener("click", useFiftyFifty);
 
   function startGame() {
     const pool = QUESTIONS.filter(
@@ -72,6 +76,7 @@
     index = 0;
     score = 0;
     correct = 0;
+    lifelines = LIFELINES_PER_GAME;
     showScreen("screen-question");
     renderQuestion();
   }
@@ -98,7 +103,29 @@
       container.appendChild(btn);
     });
 
+    lifelineUsed = false;
+    updateLifelines();
     startTimer();
+  }
+
+  // ── Comodín 50/50 ──
+  function updateLifelines() {
+    $("lifelines-left").textContent = `(${lifelines} ${lifelines === 1 ? "restante" : "restantes"})`;
+    $("btn-fifty").disabled = answered || lifelineUsed || lifelines <= 0;
+  }
+
+  function useFiftyFifty() {
+    if (answered || lifelineUsed || lifelines <= 0) return;
+    const q = round[index];
+    const buttons = [...document.querySelectorAll(".option")];
+    const wrong = buttons.filter((b, i) => !q.opts[i].isCorrect);
+    shuffle(wrong).slice(0, 2).forEach((b) => {
+      b.disabled = true;
+      b.classList.add("removed");
+    });
+    lifelines--;
+    lifelineUsed = true;
+    updateLifelines();
   }
 
   function startTimer() {
@@ -125,6 +152,7 @@
     if (answered) return;
     answered = true;
     clearInterval(timerId);
+    updateLifelines();
 
     const q = round[index];
     const buttons = [...document.querySelectorAll(".option")];
